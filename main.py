@@ -1,25 +1,19 @@
-"""One line spoken by your suitcase right after the trip.
+"""Suitcase, home again, saying its one exhausted line."""
 
-Writes the chosen line (147 characters) to /output/entry.txt as UTF-8,
-"I hauled four 'just in case' outfits, three fridge magnets, and a leaking
-snow globe through two airports — my reward: a week unopened by the door."
-one line, no trailing newline, no explanation.
-"""
-from pathlib import Path
+import os
 
-LINE = (
-    "I hauled four 'just in case' outfits, three fridge magnets, and a "
-    "leaking snow globe through two airports — my reward: a week unopened "
-    "by the door."
-)
+OPENING = "One wheel wobbles, my zipper strains around damp socks and duty-free chocolate"
+CLOSING = "and you'll abandon me by the door, still packed, till Sunday, won't you?"
+SPOKEN = OPENING + " — " + CLOSING
 
 
-def main() -> None:
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(LINE, encoding="utf-8")
-    print(LINE)
+def deliver() -> str:
+    folder = os.path.join(os.sep, "output")
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(SPOKEN)
+    return SPOKEN
 
 
-if __name__ == "__main__":
-    main()
+print(deliver())
